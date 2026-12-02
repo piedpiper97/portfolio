@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.mjs";
 
 /*The asterik applies its contents - font - to ALL html elements*/
 *{

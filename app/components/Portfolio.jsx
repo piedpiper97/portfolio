@@ -5,7 +5,10 @@ import React from "react";
 const Portfolio = () => {
   return (
     <>
-      <div className="w-full scroll-mt-20 px-[12%] py-10 flex flex-col items-center">
+      <div
+        id="portfolio"
+        className="w-full scroll-mt-20 px-[12%] py-10 flex flex-col items-center"
+      >
         <h1 className="mb-2 font-Ovo">My portfolio</h1>
         <h3 className="mb-5 font-Ovo text-4xl text-center">My latest work</h3>
 
@@ -41,8 +44,10 @@ const Portfolio = () => {
                   <h2 className="font-semibold">{project.title}</h2>
                   <p className="text-sm text-gray-700">{project.description}</p>
                 </div>
-                <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center
-                shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+                <div
+                  className="border rounded-full border-black w-9 aspect-square flex items-center justify-center
+                shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition"
+                >
                   <Image
                     src={assets.send_icon}
                     alt="send icon"
@@ -54,10 +59,18 @@ const Portfolio = () => {
           ))}
         </div>
 
-        <a href="" className="w-max flex items-center justify-center gap-2 text-gray-700
+        <a
+          href=""
+          className="w-max flex items-center justify-center gap-2 text-gray-700
         border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto
-        my-20 hover:bg-gray-200 duration-500">Show more
-        <Image src={assets.right_arrow_bold} alt="Right arrow" className="w-4"/>
+        my-20 hover:bg-gray-200 duration-500"
+        >
+          Show more
+          <Image
+            src={assets.right_arrow_bold}
+            alt="Right arrow"
+            className="w-4"
+          />
         </a>
       </div>
     </>

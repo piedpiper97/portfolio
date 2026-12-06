@@ -2,7 +2,7 @@ import { assets, workData } from "@/assets/assets";
 import Image from "next/image";
 import React from "react";
 
-const Portfolio = () => {
+const Portfolio = ({ isDarkMode }) => {
   return (
     <>
       <div
@@ -27,7 +27,7 @@ const Portfolio = () => {
           </li>
         </ul>
 
-        <div className="grid w-full grid-cols-2 md:grid-cols-4 my-10 gap-5">
+        <div className="grid w-full grid-cols-2 md:grid-cols-4 my-10 gap-5 dark:text-black">
           {workData.map((project, index) => (
             <div
               key={index}
@@ -38,15 +38,19 @@ const Portfolio = () => {
               <div
                 className="absolute bottom-5 left-1/2 -translate-x-1/2
               bg-white w-9/12 rounded-md py-3 px-5 flex items-center
-              justify-between group-hover:bottom-7 transition-all"
+              justify-between group-hover:bottom-7 transition-all dark:bg-gray-800"
               >
                 <div className="min-w-0 items-center">
-                  <h2 className="font-semibold">{project.title}</h2>
-                  <p className="text-sm text-gray-700">{project.description}</p>
+                  <h2 className="font-semibold dark:text-white/80">
+                    {project.title}
+                  </h2>
+                  <p className="text-sm text-gray-700 dark:text-white/80">
+                    {project.description}
+                  </p>
                 </div>
                 <div
                   className="border rounded-full border-black w-9 aspect-square flex items-center justify-center
-                shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition"
+                shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition dark:bg-gray-100"
                 >
                   <Image
                     src={assets.send_icon}
@@ -63,11 +67,15 @@ const Portfolio = () => {
           href=""
           className="w-max flex items-center justify-center gap-2 text-gray-700
         border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto
-        my-20 hover:bg-gray-200 duration-500"
+        my-20 hover:bg-gray-200 duration-500 dark:text-white dark:border-white dark:hover:bg-dark-hover"
         >
           Show more
           <Image
-            src={assets.right_arrow_bold}
+            src={
+              isDarkMode
+                ? assets.right_arrow_bold_dark
+                : assets.right_arrow_bold
+            }
             alt="Right arrow"
             className="w-4"
           />

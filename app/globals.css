@@ -1,7 +1,6 @@
 @import "tailwindcss";
-@config "../tailwind.config.mjs";
-
+@custom-variant dark (&:where(.dark, .dark *));
 /*The asterik applies its contents - font - to ALL html elements*/
-*{
+* {
   font-family: Outfit;
 }

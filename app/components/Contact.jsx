@@ -2,7 +2,7 @@ import { assets } from "@/assets/assets";
 import Image from "next/image";
 import React, { useState } from "react";
 
-const Contact = () => {
+const Contact = ({ isDarkMode }) => {
   const [result, setResult] = useState("");
 
   const onSubmit = async (event) => {
@@ -30,7 +30,7 @@ const Contact = () => {
     <div
       id="contact"
       className="w-full px-[12%] py-10 scroll-mt-20 bg-[url('/footer-bg-color.png')]
-    bg-no-repeat bg-center bg-size-[90%_auto]"
+    bg-no-repeat bg-center bg-size-[90%_auto] dark:bg-none"
     >
       <h4 className="text-center mb-2 text-lg font-Ovo">Connect with me</h4>
       <h2 className="text-center text-5xl font-Ovo">Get in touch</h2>
@@ -48,7 +48,7 @@ const Contact = () => {
             placeholder="Enter your name"
             required
             className="flex-1 p-3
-          outline-none border-[0.5px] border-gray-400 rounded-md bg-white"
+          outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-dark-hover/30 dark:border-white/90"
           />
           <input
             type="text"
@@ -56,7 +56,7 @@ const Contact = () => {
             placeholder="Enter your email"
             required
             className="flex-1 p-3
-          outline-none border-[0.5px] border-gray-400 rounded-md bg-white"
+          outline-none border-[0.5px] border-gray-400 rounded-md bg-white  dark:bg-dark-hover/30 dark:border-white/90"
           />
         </div>
         <textarea
@@ -65,13 +65,14 @@ const Contact = () => {
           placeholdder="Enter your message"
           required
           className="w-full p-4 outline-none
-          border-[0.5px] border-gray-400 rounded-md bg-white mb-6"
+          border-[0.5px] border-gray-400 rounded-md bg-white mb-6  dark:bg-dark-hover/30 dark:border-white/90"
         ></textarea>
 
         <button
           type="submit"
           className="py-3 px-8 w-max flex items-center justify-between gap-2
-          bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500"
+          bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500
+          dark:bg-transparent dark:border-[0.5px] dark:hover:bg-dark-hover"
         >
           Submit now
           <Image src={assets.right_arrow_white} alt="" className="w-4" />

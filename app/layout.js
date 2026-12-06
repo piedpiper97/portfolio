@@ -3,26 +3,28 @@ import "./globals.css";
 //my new fonts from google fonts.
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
+  weight: ["400", "500", "600", "700"],
 });
 const ovo = Ovo({
   subsets: ["latin"],
-  weight: ["400"]
+  weight: ["400"],
 });
-
 
 export const metadata = {
   title: "Portfolio website",
-  description: "Portfolio website of a BSc Computer Science and Artificial Intelligence student.",
+  description:
+    "Portfolio website of a BSc Computer Science and Artificial Intelligence student.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.className} ${ovo.className} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="scroll-smooth">
+      <body
+        className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden
+        dark:bg-dark-theme dark:text-white`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

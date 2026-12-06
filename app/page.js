@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import { useEffect, useState } from "react";
 
 export default function Home() {
+  /**Pass it to all components as Props */
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   /**Set dark mode based on system preferance. If no saved theme, checks whether OS prefers dark mode */
@@ -31,12 +32,12 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
-      <Header />
-      <AboutMe />
-      <Portfolio />
-      <Contact />
-      <Footer />
+      <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
+      <Header isDarkMode={isDarkMode}/>
+      <AboutMe isDarkMode={isDarkMode}/>
+      <Portfolio isDarkMode={isDarkMode}/>
+      <Contact isDarkMode={isDarkMode}/>
+      <Footer isDarkMode={isDarkMode}/>
     </>
   );
 }

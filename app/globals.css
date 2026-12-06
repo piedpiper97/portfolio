@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-dark-theme: #11001F;
+  --color-light-hover: fcf4ff;
+  --color-dark-hover: #2a004a;
+}
 /*The asterik applies its contents - font - to ALL html elements*/
 * {
   font-family: Outfit;

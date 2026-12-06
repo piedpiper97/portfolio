@@ -4,7 +4,7 @@ import { infoList } from "@/assets/assets";
 import { toolsData } from "@/assets/assets";
 import Image from "next/image";
 
-const AboutMe = () => {
+const AboutMe = ({ isDarkMode }) => {
   return (
     <>
       <div
@@ -30,16 +30,27 @@ const AboutMe = () => {
               {infoList.map(({ icon, iconDark, title, description }, index) => (
                 <li
                   className="border-[0.5px] border-gray-400 rounded-xl
-                 p-6 cursor-pointer hover:shadow-2xl hover:bg-gray-200 hover:-translate-y-1 duration-500"
+                 p-6 cursor-pointer hover:shadow-2xl hover:bg-gray-200 hover:-translate-y-1 duration-500
+                 dark:border-white dark:hover:shadow-white dark:hover:bg-dark-hover/50"
                   key={index}
                 >
-                  <Image src={icon} alt="title" className="w-7 mt-3" />
-                  <h3 className="my-4 font-semibold text-gray-700">{title}</h3>
-                  <p className="text-gray-600 text-sm">{description}</p>
+                  <Image
+                    src={isDarkMode ? iconDark : icon}
+                    alt="title"
+                    className="w-7 mt-3"
+                  />
+                  <h3 className="my-4 font-semibold text-gray-700 dark:text-white">
+                    {title}
+                  </h3>
+                  <p className="text-gray-600 text-sm dark:text-white/80">
+                    {description}
+                  </p>
                 </li>
               ))}
             </ul>
-            <h4 className="my-6 text-gray-700 font-Ovo">Tools I use</h4>
+            <h4 className="my-6 text-gray-700 font-Ovo dark:text-white/80">
+              Tools I use
+            </h4>
             <ul className="flex items-center gap-3 sm:gap-5">
               {toolsData.map((tool, index) => (
                 <li

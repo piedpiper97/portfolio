@@ -31,15 +31,15 @@ const Header = () => {
         <div className="flex sm:flex-row items-center gap-5 mt-4">
           <a
             href="#contact"
-            className="justify-center px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2"
+            className="w-45 h-15 text-center px-10 py-3 border border-white rounded-full bg-black text-white dark:bg-transparent"
           >
-            contact me
+            Contact Me
           </a>
 
           <a
             href="/sample-resume.pdf"
             download
-            className="text-center px-10 py-3 border rounded-full border-gray-500"
+            className="w-45 h-15 text-center px-10 py-3 border rounded-full border-gray-500 bg-white dark:text-black"
           >
             My CV
           </a>

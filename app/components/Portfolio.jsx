@@ -1,35 +1,70 @@
 import { assets, workData } from "@/assets/assets";
+import { motion } from "motion/react";
 import Image from "next/image";
 import React from "react";
 
 const Portfolio = ({ isDarkMode }) => {
   return (
     <>
-      <div
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 1 }}
         id="portfolio"
         className="w-full scroll-mt-20 px-[12%] py-10 flex flex-col items-center"
       >
-        <h1 className="mb-2 font-Ovo">My portfolio</h1>
-        <h3 className="mb-5 font-Ovo text-4xl text-center">My latest work</h3>
+        <motion.h1
+          initial={{ y: -20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="mb-2 font-Ovo"
+        >
+          My portfolio
+        </motion.h1>
+        <motion.h3
+          initial={{ y: -20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="mb-5 font-Ovo text-4xl text-center"
+        >
+          My latest work
+        </motion.h3>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-12 font-Ovo"
+        >
+          Welcome to my portfolio. Explore a collection of projects showcasing
+          my expertise in Full-stack Development, Machine Learning and AI
+          Engineering.
+        </motion.p>
 
         <ul className="mt-5 mb-3 sm:flex sl:flex-row sm:gap-2 grid grid-cols-2 gap-5">
-          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5">
+          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5 dark:border-white">
             Web development
           </li>
-          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5">
+          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5 dark:border-white">
             Machine learning
           </li>
-          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5">
+          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5 dark:border-white">
             AI Engineering
           </li>
-          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5">
+          <li className="w-40 text-center font-Ovo border border-black rounded-full text-sm py-2 px-5 dark:border-white">
             APIs
           </li>
         </ul>
 
-        <div className="grid w-full grid-cols-2 md:grid-cols-4 my-10 gap-5 dark:text-black">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.9, duration: 0.6 }}
+          className="grid w-full grid-cols-2 md:grid-cols-4 my-10 gap-5 dark:text-black"
+        >
           {workData.map((project, index) => (
-            <div
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
               key={index}
               className="aspect-square bg-no-repeat bg-cover bg-center
             rounded-lg relative cursor-pointer group"
@@ -59,11 +94,14 @@ const Portfolio = ({ isDarkMode }) => {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <a
+        <motion.a
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 1.1, duration: 0.5 }}
           href=""
           className="w-max flex items-center justify-center gap-2 text-gray-700
         border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto
@@ -79,8 +117,8 @@ const Portfolio = ({ isDarkMode }) => {
             alt="Right arrow"
             className="w-4"
           />
-        </a>
-      </div>
+        </motion.a>
+      </motion.div>
     </>
   );
 };

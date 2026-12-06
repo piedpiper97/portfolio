@@ -3,7 +3,7 @@ import Image from "next/image";
 import { assets } from "@/assets/assets";
 import { useState, useEffect } from "react";
 
-const Navbar = () => {
+const Navbar = ({ isDarkMode, setIsDarkMode }) => {
   const [isScroll, setIsScroll] = useState(false);
   useEffect(() => {
     window.addEventListener("scroll", () => {
@@ -17,7 +17,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%]">
+      <div className="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden">
         <Image src={assets.header_bg_color} alt="" className="w-full" />
       </div>
       <nav
@@ -46,16 +46,16 @@ const Navbar = () => {
             </a>
           </li>
           <li>
-            <a className="font-Ovo" href="#projects">
+            <a className="font-Ovo" href="#portfolio">
               Projects
             </a>
           </li>
         </ul>
 
         <div className="flex items-center gap-4">
-          <button>
+          <button onClick={() => setIsDarkMode((prev) => !prev)}>
             <Image
-              src={assets.moon_icon}
+              src={isDarkMode ? assets.sun_icon : assets.moon_icon}
               alt=""
               className="w-6 cursor-pointer"
             />
